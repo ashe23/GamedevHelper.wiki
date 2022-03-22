@@ -25,10 +25,10 @@ Asset names must be in: `Pascal_Snake_Case`.
 If base level name is `Stadium`, then streaming levels must have same name appended with appropriate suffix. Examples are below
 |Type|Prefix|Suffix|Example|Automated|
 |:----|:----|:----:|:----:|:----:|
-|`Level Geometry`|`LVL`|`_Geo`|`LVL_Stadium_Geo`|`No`|
-|`Level Lighting`|`LVL`|`_Light`|`LVL_Stadium_Light`|`No`|
-|`Level Audio`|`LVL`|`_Audio`|`LVL_Stadium_Audio`|`No`|
-|`Level Gameplay`|`LVL`|`_Gameplay`|`LVL_Stadium_Gameplay`|`No`|
+|`Level Geometry`|`LVL`|`Geo`|`LVL_Stadium_Geo`|`No`|
+|`Level Lighting`|`LVL`|`Light`|`LVL_Stadium_Light`|`No`|
+|`Level Audio`|`LVL`|`Audio`|`LVL_Stadium_Audio`|`No`|
+|`Level Gameplay`|`LVL`|`Gameplay`|`LVL_Stadium_Gameplay`|`No`|
 
 ## Blueprints
 Below is most common blueprint types that are defined by default. In All other cases if blueprint class not specified we will just add `BP` prefix to it.
@@ -44,7 +44,6 @@ You can turn on ClassNameAsSuffix option, if you want to append class as suffix 
 |`Blueprint Character`|`BP`|`Char`|`BP_Player_Char`|`Yes`|
 |`Blueprint PlayerController`|`BP`|`Ctrl`|`BP_Player_Ctrl`|`Yes`|
 |`Blueprint Game Mode`|`BP`|`GM`|`BP_Main_GM`|`Yes`|
-|`Blueprint Animation`|`BPA`||`BPA_Player`|`Yes`|
 |`Blueprint Widget`|`BPW`||`BPW_MainMenu`|`Yes`|
 |`Blueprint Function Library`|`BPFL`||`BPFL_Asset`|`Yes`|
 |`Blueprint Macro Library`|`BPML`||`BPML_Asset`|`Yes`|
@@ -52,17 +51,18 @@ You can turn on ClassNameAsSuffix option, if you want to append class as suffix 
 |`Blueprint Enum`|`BPE`||`BPE_CarType`|`Yes`|
 |`Blueprint Struct`|`BPS`||`BPS_CarInfo`|`Yes`|
 |`Blueprint Tutorial`|`BPT`||`BPT_SequenceGeneration`|`Yes`|
+|`Editor Utility Blueprint`|`BP`|`EUB`|`BP_SequenceGenerator_EUB`|`Yes`|
+|`Editor Utility Widget`|`BP`|`EUW`|`BP_SequenceGenerator_EUW`|`Yes`|
 
 ## Animation
 |Type|Prefix|Suffix|Example|Automated|
 |:----|:----|:----:|:----:|:----:|
+|`Anim Blueprint`|`ABP`||`ABP_Player`|`Yes`|
 |`Anim Sequence`|`A`||`A_PlayerWalk`|`Yes`|
 |`Anim Montage`|`AM`||`AM_PlayerHit`|`Yes`|
 |`Anim Composite`|`AC`||`AC_PlayerHit`|`Yes`|
-|`Anim Offset`|`AO`||`AO_Player`|`Yes`|
-|`Anim Offset 1D`|`AO`|`1D`|`AO_Player_1D`|`Yes`|
-|`Anim BlendSpace`|`ABS`||`ABS_PlayerLoco`|`Yes`|
-|`Anim BlendSpace 1D`|`ABS`|`1D`|`ABS_PlayerLoco_1D`|`Yes`|
+|`Anim Offset (1D/2D)`|`AO`||`AO_Player`|`Yes`|
+|`Anim BlendSpace (1D/2D)`|`ABS`||`ABS_PlayerLoco`|`Yes`|
 |`Anim Layer Interface`|`ALI`||`ALI_Player`|`Yes`|
 |`Anim Sharing Setup`|`A`|`SS`|`A_Player_SS`|`Yes`|
 |`Anim Bone Compression Settings`|`A`|`BCS`|`A_Player_BCS`|`Yes`|
@@ -74,107 +74,130 @@ You can turn on ClassNameAsSuffix option, if you want to append class as suffix 
 |`Template Sequence`|`TS`||`TS_Shot01`|`Yes`|
 |`Camera Anim Sequence`|`LS`||`LS_CameraShot01`|`Yes`|
 
+## AI
+|Type|Prefix|Suffix|Example|Automated|
+|:----|:----|:----:|:----:|:----:|
+|`Behavior Tree`|`AI`|`BT`|`AI_Enemy_BT`|`Yes`|
+|`Blackboard`|`AI`|`BB`|`AI_Enemy_BB`|`Yes`|
+|`Environment Query`|`AI`|`EQS`|`AI_Enemy_EQS`|`Yes`|
+|`Task`|`AI`|`Task`|`AI_EnemyPatrol_Task`|`Yes`|
+|`Service`|`AI`|`Service`|`AI_EnemyPatrol_Service`|`Yes`|
+|`Decorator`|`AI`|`Decorator`|`AI_EnemyPatrol_Decorator`|`Yes`|
+
+
+## Materials
+|Type|Prefix|Suffix|Example|
+|:----|:----|:----:|:----:|
+|`Material`|`M_`||`M_Chair`|`Yes`|
+|`Material Instance`|`MI_`||`MI_Chair_Red`|`Yes`|
+|`Material Layer`|`ML_`||`ML_Chair`|`Yes`|
+|`Material Layer Blend`|`MLB_`||`MLB_Chair`|`Yes`|
+|`Material Post Process`|`MPP_`||`MPP_MotionBlur`|`No`|
+|`Material Function`|`MF_`||`MF_VertexAnimation`|`Yes`|
+|`Material Parameter Collection`|`MPC_`||`MPC_CrowdAnimController`|`Yes`|
+|`Decal`|`MD_`||`MD_Line_Red_01`|`No`|
+|`Light Propogation Volume`|`M_`|`LPV`|`MD_Fog_LPV`|`Yes`|
+
+## Textures
+For textures suffix cant be determined programmatticaly so it must be manual.
 
 |Type|Prefix|Suffix|Example|
 |:----|:----|:----:|:----:|
-|`Editor Utility Blueprint`|`BP_`|`EUB`|`BP_SequenceGenerator_EUB`|
-|`Editor Utility Widget`|`BP_`|`EUW`|`BP_SequenceGenerator_EUW`|
-|**Materials**||||
-|`Material`|`M_`||`M_Chair`|
-|`Material Instance`|`MI_`||`MI_Chair_Red`|
-|`Material Layer`|`ML_`||`ML_Chair`|
-|`Material Layer Blend`|`MLB_`||`MLB_Chair`|
-|`Material Post Process`|`MPP_`||`MPP_MotionBlur`|
-|`Material Function`|`MF_`||`MF_VertexAnimation`|
-|`Material Parameter Collection`|`MPC_`||`MPC_CrowdAnimController`|
-|`Subsurface Profile`|`SSP_`||`SSP_Player`|
-|`Physical Material`|`M_`|`Phys`|`M_Concrete_Phys`|
-|`Decal`|`MD_`||`MD_Line_Red_01`|
-|**Textures**||||
-|`Texture (Diffuse/Albedo/Base Color)`|`T_`|`_COL`|`T_Ball_Red_D`|
-|`Texture (Normal)`|`T_`|`_NRM`|`T_Ball_N`|
-|`Texture (Roughness)`|`T_`|`_R`|`T_Ball_R`|
-|`Texture (Alpha/Opacity)`|`T_`|`_OP`|`T_Ball_A`|
-|`Texture (Ambient Occlusion)`|`T_`|`_AO`|`T_Ball_AO`|
-|`Texture (Bump)`|`T_`|`_BMP`|`T_Ball_B`|
-|`Texture (Emissive)`|`T_`|`_EM`|`T_Ball_E`|
-|`Texture (Mask)`|`T_`|`_MSK`|`T_Ball_Mask`|
-|`Texture (Specular)`|`T_`|`_SPC`|`T_Ball_S`|
-|`Texture (Metallic)`|`T_`|`_MET`|`T_Ball_M`|
-|`Texture (Packed)`|`T_`|`_ORM`, `_RMO`|`T_Ball_ORM`, `T_Ball_RMO`|
-|`Texture Cube, HDR`|`T_`|`HDR`|`T_Stadium_HDR`|
-|`Render Target`|`RT_`||`RT_WaterDroplet`|
-|`Render Target2D`|`RT_`|`2D`|`RT_WaterDroplet_2D`|
-|`Render Target2D Array`|`RT_`|`2DARR`|`RT_WaterDroplet_2DARR`|
-|`Render CanvasTarget2D`|`RT_`|`Canvas2D`|`RT_WaterDroplet_Canvas2D`|
-|`Render Target Cube`|`RT_`|`Cube`|`RT_WaterDroplet_Cube`|
-|`Render Target Volume`|`RT_`|`Volume`|`RT_WaterDroplet_Volume`|
-|`Media Texture`|`T_`|`Media`|`T_WaterDroplet_Cube_Media`|
-|`Volume Texture`|`T_`|`Volume`|`T_WaterDroplet_Volume`|
-|**FX**||||
-|`Particle System (Cascade)`|`FX_`|`Cascade`|`FX_Fire_Cascade`|
-|`Niagara System`|`FX_`|`System`|`FX_Fire_System`|
-|`Niagara Emitter`|`FX_`|`Emitter`|`FX_FireSparkle_Emitter`|
-|`Niagara Dynamic Input Script`|`FX_`|`NDIS`|`FX_FireSpeed_NDIS`|
-|`Niagara Effect Type`|`FX_`|`Type`|`FX_FireWhite_Type`|
-|`Niagara Function Script`|`FX_`|`NFS`|`FX_FireDirection_NFS`|
-|`Niagara Module Script`|`FX_`|`NMS`|`FX_FireTypes_NMS`|
-|`Niagara Parameter Collection`|`FX_`|`_PC`|`NP_FireTypes_PC`|
-|`Niagara Parameter Collection Instance`|`FX_`|`_PCI`|`FX_FireTypes_PCI`|
-|`Niagara Parameter Definition`|`FX_`|`_DEF`|`FX_FireTypes_DEF`|
-|**Animations**||||
-|`Animation Sequence`|`AN_`||`AN_Player_Idle`|
-|`Animation Blueprint`|`ABP_`||`ABP_Player`|
-|`Animation Montage`|`AM_`||`AM_Player_Hit`|
-|`Animation Composite`|`AC_`||`AC_Player_WalkCycle`|
-|`Animation Pose Asset`|`A_`|`Pose`|`A_Player_Pose`|
-|`Anim Bone Compression Settings`|`A_`|`BCS`|`A_Player_BCS`|
-|`Anim CurveCompression Settings`|`A_`|`CCS`|`A_Player_CCS`|
-|`Level Sequence`|`LS_`||`LS_CameraShot_01`|
-|`Blend Space`|`BS_`||`BS_Player_Locomotion`|
-|`Blend Space 1D`|`BS_`|`1D`|`BS1_Player_WalkToRun_1D`|
-|`Aim Offset`|`AO_`||`AO_Player`|
-|`Aim Offset 1D`|`AO_`|`1D`|`AO_Player_1D`|
-|`Skeletal Mesh`|`SKM_`||`SKM_Player`|
-|`Static Mesh`|`SM_`||`SM_Player`|
-|`Skeleton`|`SK_`||`SK_Player`|
-|`Physics Asset`|`PA_`||`PA_Player`|
-|**AI**||||
-|`Behavior Tree`|`BT_`||`BT_Player`|
-|`Blackboard Data`|`BB_`||`BB_Player`|
-|`Environment Query System`|`EQS_`||`EQS_Player`|
-|`Task`|`AI_`|`Task`|`AI_Player_Task`|
-|`Service`|`AI_`|`Service`|`AI_Player_Service`|
-|`Decorator`|`AI_`|`Decorator`|`AI_Player_Decorator`|
-|**Foliage**||||
-|`Foliage Actor`|`FOL_`||`FOL_Grass`|
-|`Foliage Instance Static Mesh`|`FOL_`|`ISM`|`FOL_Grass_ISM`|
-|`Landscape Grass Type`|`FOL_`|`LGT`|`FOL_Grass_LGT`|
-|**Slate**||||
-|`Slate Brush Asset`|`SLT_`|`Brush`|`SLT_Border_Brush`|
-|`Slate Widget Style Asset`|`SLT_`|`WSA`|`SLT_Border_WSA`|
-|`Font`|`Font_`||`Font_Roboto`|
-|**Paper2D**||||
-|`Paper2D Flipbook`|`P2_`|`Flipbook`|`P2_PlayerWalk_Flipbook`|
-|`Paper2D Sprite`|`P2_`|`Sprite`|`P2_Player_Sprite`|
-|`Paper2D Tile Map`|`P2_`|`TileMap`|`P2_Player_TileMap`|
-|`Paper2D Tile Set`|`P2_`|`TileSet`|`P2_Player_TileSet`|
-|**Sound**||||
-|`Dialog Voice`|`S_`|`DV`|`S_Male_DV`|
-|`Dialog Wave`|`S_`|`DW`|`S_Male_DW`|
-|`Sound Class`|`S_`|`Class`|`S_Male_Class`|
-|`Sound Concurrency`|`S_`|`Concurrency`|`S_Male_Concurrency`|
-|`Sound Cue`|`S_`|`Cue`|`S_Male_Cue`|
-|`Sound Mix`|`S_`|`Mix`|`S_Male_Mix`|
-|`Sound Wave`|`S_`|`Wave`|`S_Male_Wave`|
-|`Sound Attenuation`|`S_`|`ATT`|`S_Male_ATT`|
-|**Sound Effects**||||
-|`Reverb Effect`|`SX_`|`Reverb`|`SX_Male_Reverb`|
-|**Misc**||||
-|`Data Asset`|`DA_`||`DA_PlayerInfo`|
-|`Data Table`|`DT_`||`DT_PlayerInfo`|
-|`Curve Float`|`C_`|`F`|`C_AnimationBlendWeight_F`|
-|`Curve Vector`|`C_`|`V`|`C_AnimationBlendWeight_V`|
-|`Curve Linear Color`|`C_`|`LC`|`C_AnimationBlendWeight_LC`|
-|`Enumaration`|`E_`||`E_CarNames`|
-|`Structure`|`F_`||`F_CarData`|
+|`Texture`|`T_`||`T_Ball`|`Yes`|
+|`Texture Cube`|`T_`|`HDR`|`T_Stadium_HDR`|`Yes`|
+|`Texture 2D Array`|`TA_`||`TA_Ball`|`Yes`|
+|`Media Texture`|`T_`|`Media`|`T_Ball_Media`|`Yes`|
+|`Volume Texture`|`T_`|`Volume`|`T_Ball_Volume`|`Yes`|
+|`Runtime Virtual Texture`|`T_`|`RVT`|`T_Ball_RVT`|`Yes`|
+
+## Render Targets
+|Type|Prefix|Suffix|Example|
+|:----|:----|:----:|:----:|
+|`Render Target`|`RT_`||`RT_WaterDroplet`|`Yes`|
+|`Render Target2D`|`RT_`||`RT_WaterDroplet`|`Yes`|
+|`Render Target2D Array`|`RT_`||`RT_WaterDroplet`|`Yes`|
+|`Render CanvasTarget2D`|`RT_`||`RT_WaterDroplet`|`Yes`|
+|`Render Target Cube`|`RT_`|`Cube`|`RT_WaterDroplet_Cube`|`Yes`|
+|`Render Target Volume`|`RT_`|`Volume`|`RT_WaterDroplet_Volume`|`Yes`|
+
+## FX
+|Type|Prefix|Suffix|Example|
+|:----|:----|:----:|:----:|
+|`Particle System (Cascade)`|`FX_`||`FX_Fire`|`Yes`|
+|`Niagara System`|`FX_`|`System`|`FX_Fire_System`|`Yes`|
+|`Niagara Emiiter`|`FX_`|`Emitter`|`FX_Fire_Emitter`|`Yes`|
+|`Niagara Effect Type`|`FX_`|`Type`|`FX_Fire_Type`|`Yes`|
+|`Niagara Dynamic Input Script`|`FX_`|`NDIS`|`FX_Fire_NDIS`|`Yes`|
+|`Niagara Function Script`|`FX_`|`NFS`|`FX_Fire_NFS`|`Yes`|
+|`Niagara Module Script`|`FX_`|`NMS`|`FX_Fire_NMS`|`Yes`|
+|`Niagara Parameter Collection`|`FX_`|`PC`|`FX_Fire_PC`|`Yes`|
+|`Niagara Parameter Collection Instance`|`FX_`|`PC`|`FX_Fire_PCI`|`Yes`|
+|`Niagara Parameter Definition`|`FX_`|`Def`|`FX_Fire_Def`|`Yes`|
+
+## Foliage
+|Type|Prefix|Suffix|Example|
+|:----|:----|:----:|:----:|
+|`Foliage Actor`|`FOL_`||`FOL_Grass`|`Yes`|
+|`Foliage Instance Static Mesh`|`FOL_`|`ISM`|`FOL_Grass_ISM`|`Yes`|
+|`Landscape Grass Type`|`FOL_`|`LGT`|`FOL_Grass_LGT`|`Yes`|
+
+## Paper2D
+|Type|Prefix|Suffix|Example|
+|:----|:----|:----:|:----:|
+|`Paper2D Flipbook`|`P2_`|`Flipbook`|`P2_PlayerWalk_Flipbook`|`Yes`|
+|`Paper2D Sprite`|`P2_`|`Sprite`|`P2_Player_Sprite`|`Yes`|
+|`Paper2D Tile Map`|`P2_`|`TileMap`|`P2_Player_TileMap`|`Yes`|
+|`Paper2D Tile Set`|`P2_`|`TileSet`|`P2_Player_TileSet`|`Yes`|
+
+## Slate
+|Type|Prefix|Suffix|Example|
+|:----|:----|:----:|:----:|
+|`Font`|`Font`||`Font_Roboto`|`Yes`|
+|`Slate Brush`|`SLT`|`Brush`|`SLT_Border_Brush`|`Yes`|
+|`Slate Widget Style`|`SLT`|`WSA`|`SLT_Border_WSA`|`Yes`|
+|`Slate Vector Art Data`|`SLT`|`VAD`|`SLT_Border_VAD`|`Yes`|
+
+## Sound
+|Type|Prefix|Suffix|Example|
+|:----|:----|:----:|:----:|
+|`Sound Attenuation`|`S`|`Att`|`S_Car_Att`|`Yes`|
+|`Sound Concurrency`|`S`|`Con`|`S_Car_Con`|`Yes`|
+|`Sound Cue`|`S`|`Cue`|`S_Car_Cue`|`Yes`|
+|`Sound Class`|`S`|`Class`|`S_Car_Class`|`Yes`|
+|`Sound Class Mix`|`S`|`Mix`|`S_Car_Mix`|`Yes`|
+|`Dialog Voice`|`S`|`Voice`|`S_Car_Voice`|`Yes`|
+|`Dialog Wave`|`S`|`Wave`|`S_Car_Wave`|`Yes`|
+
+## Sound FX
+|Type|Prefix|Suffix|Example|
+|:----|:----|:----:|:----:|
+|`Synesthesia NRT`|`SX`||`SX_Car`|`Yes`|
+|`Synesthesia NRT Settings`|`SX`||`SX_Car`|`Yes`|
+|`Synesthesia NRT Settings`|`SX`||`SX_Car`|`Yes`|
+|`Reverb Effect`|`SX`||`SX_Car`|`Yes`|
+|`Source Effect Preset`|`SX`||`SX_Car`|`Yes`|
+|`Source Effect Preset Chain`|`SX`||`SX_Car`|`Yes`|
+|`Submix Effect Preset`|`SX`||`SX_Car`|`Yes`|
+|`Audio Bus`|`SX`||`SX_Car`|`Yes`|
+|`Endpoint Submix`|`SX`||`SX_Car`|`Yes`|
+|`Sound Submix`|`SX`||`SX_Car`|`Yes`|
+|`Soundfield Endpoint Submix`|`SX`||`SX_Car`|`Yes`|
+|`Soundfield Submix`|`SX`||`SX_Car`|`Yes`|
+|`Source Bus`|`SX`||`SX_Car`|`Yes`|
+|`Modular Synth Preset Bank`|`SX`||`SX_Car`|`Yes`|
+|`Modular Synth Preset Bank`|`SX`||`SX_Car`|`Yes`|
+|`Mono Wave Table Synth Preset Bank`|`SX`||`SX_Car`|`Yes`|
+|`Moto Synth Preset Bank`|`SX`||`SX_Car`|`Yes`|
+
+## Misc
+|Type|Prefix|Suffix|Example|
+|:----|:----|:----:|:----:|
+|`Data Asset`|`DA_`||`DA_PlayerInfo`|`Yes`|
+|`Data Table`|`DT_`||`DT_PlayerInfo`|`Yes`|
+|`String Table`|`ST_`||`ST_PlayerInfo`|`Yes`|
+|`Curve Float`|`C_`|`F`|`C_AnimationBlendWeight_F`|`Yes`|
+|`Curve Vector`|`C_`|`V`|`C_AnimationBlendWeight_V`|`Yes`|
+|`Curve Linear Color`|`C_`|`LC`|`C_AnimationBlendWeight_LC`|`Yes`|
+|`Enumaration`|`E_`||`E_CarNames`|`Yes`|
+|`Structure`|`F_`||`F_CarData`|`Yes`|
+|`Subsurface Profile`|`SSP_`||`SSP_Player`|`Yes`|
