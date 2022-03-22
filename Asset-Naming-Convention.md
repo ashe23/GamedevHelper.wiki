@@ -1,6 +1,52 @@
+Asset names must contain only letter, digits and underscores.  
+Asset names must be in: `Pascal_Snake_Case`.
+
+`Automated` column indicates that that type of asset can be renamed via `asset naming manager`.
+
+## Levels/Maps
+|Type|Prefix|Suffix|Example|Automated|
+|:----|:----|:----:|:----:|:----:|
+|`Level Persistent`|`LVL`||`LVL_Stadium`|`No`|
+
+## Levels/Maps Streaming
+If base level name is `Stadium`, then streaming levels must have same name appended with appropriate suffix. Examples are below
+|Type|Prefix|Suffix|Example|Automated|
+|:----|:----|:----:|:----:|:----:|
+|`Level Geometry`|`LVL`|`_Geo`|`LVL_Stadium_Geo`|`No`|
+|`Level Lighting`|`LVL`|`_Light`|`LVL_Stadium_Light`|`No`|
+|`Level Audio`|`LVL`|`_Audio`|`LVL_Stadium_Audio`|`No`|
+|`Level Gameplay`|`LVL`|`_Gameplay`|`LVL_Stadium_Gameplay`|`No`|
+
+## Blueprints
+Below is most common blueprint types that are defined by default. In All other cases if blueprint class not specified we will just add `BP` prefix to it.
+You can turn on ClassNameAsSuffix option, if you want to append class as suffix to asset name.
+
+|Type|Prefix|Suffix|Example|Automated|
+|:----|:----|:----:|:----:|:----:|
+|`Blueprint`|`BP`||`BP_Car`|`Yes`|
+|`Blueprint Actor`|`BP`||`BP_Car`|`Yes`|
+|`Blueprint Actor Component`|`BP`|`Comp`|`BP_CarEngine_Comp`|`Yes`|
+|`Blueprint Scene Component`|`BP`|`Comp`|`BP_Tree_Comp`|`Yes`|
+|`Blueprint Pawn`|`BP`|`Pawn`|`BP_Player_Pawn`|`Yes`|
+|`Blueprint Character`|`BP`|`Char`|`BP_Player_Char`|`Yes`|
+|`Blueprint PlayerController`|`BP`|`Ctrl`|`BP_Player_Ctrl`|`Yes`|
+|`Blueprint Game Mode`|`BP`|`GM`|`BP_Main_GM`|`Yes`|
+|`Blueprint Animation`|`BPA`||`BPA_Player`|`Yes`|
+|`Blueprint Widget`|`BPW`||`BPW_MainMenu`|`Yes`|
+|`Blueprint Function Library`|`BPFL`||`BPFL_Asset`|`Yes`|
+|`Blueprint Macro Library`|`BPML`||`BPML_Asset`|`Yes`|
+|`Blueprint Interface`|`BPI`||`BPI_PlayerActions`|`Yes`|
+|`Blueprint Enum`|`BPE`||`BPE_CarType`|`Yes`|
+|`Blueprint Struct`|`BPS`||`BPS_CarInfo`|`Yes`|
+|`Blueprint Tutorial`|`BPT`||`BPT_SequenceGeneration`|`Yes`|
+
+## Animation
+|Type|Prefix|Suffix|Example|Automated|
+|:----|:----|:----:|:----:|:----:|
+|`Blueprint`|`BP`||`BP_Car`|`Yes`|
+
 |Type|Prefix|Suffix|Example|
-|:----|:----|:----:|:----|
-|**Levels/Maps**||||
+|:----|:----|:----:|:----:|
 |`Level Persistent`|`LVL`||`LVL_Stadium`|
 |**Levels/Maps Streaming**||||
 |`Level Geometry`|`LVL`|`_Geo`|`LVL_Stadium_Geo`|
