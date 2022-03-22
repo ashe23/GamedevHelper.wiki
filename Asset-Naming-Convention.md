@@ -3,6 +3,19 @@ Asset names must be in: `Pascal_Snake_Case`.
 
 `Automated` column indicates that that type of asset can be renamed via `asset naming manager`.
 
+## Meshes
+|Type|Prefix|Suffix|Example|Automated|
+|:----|:----|:----:|:----:|:----:|
+|`Static Mesh`|`SM`||`SM_Chair`|`Yes`|
+|`Skeletal Mesh`|`SKM`||`SKM_Player`|`Yes`|
+|`Skeleton`|`SK`||`SK_Player`|`Yes`|
+
+## Physics
+|Type|Prefix|Suffix|Example|Automated|
+|:----|:----|:----:|:----:|:----:|
+|`Physical Asset`|`PA`||`PA_Player`|`Yes`|
+|`Physical Material`|`PM`||`PM_Concrete`|`Yes`|
+
 ## Levels/Maps
 |Type|Prefix|Suffix|Example|Automated|
 |:----|:----|:----:|:----:|:----:|
@@ -43,24 +56,27 @@ You can turn on ClassNameAsSuffix option, if you want to append class as suffix 
 ## Animation
 |Type|Prefix|Suffix|Example|Automated|
 |:----|:----|:----:|:----:|:----:|
-|`Blueprint`|`BP`||`BP_Car`|`Yes`|
+|`Anim Sequence`|`A`||`A_PlayerWalk`|`Yes`|
+|`Anim Montage`|`AM`||`AM_PlayerHit`|`Yes`|
+|`Anim Composite`|`AC`||`AC_PlayerHit`|`Yes`|
+|`Anim Offset`|`AO`||`AO_Player`|`Yes`|
+|`Anim Offset 1D`|`AO`|`1D`|`AO_Player_1D`|`Yes`|
+|`Anim BlendSpace`|`ABS`||`ABS_PlayerLoco`|`Yes`|
+|`Anim BlendSpace 1D`|`ABS`|`1D`|`ABS_PlayerLoco_1D`|`Yes`|
+|`Anim Layer Interface`|`ALI`||`ALI_Player`|`Yes`|
+|`Anim Sharing Setup`|`A`|`SS`|`A_Player_SS`|`Yes`|
+|`Anim Bone Compression Settings`|`A`|`BCS`|`A_Player_BCS`|`Yes`|
+|`Anim Curve Compression Settings`|`A`|`CCS`|`A_Player_CCS`|`Yes`|
+|`Control Rig`|`A`|`Rig`|`A_Player_Rig`|`Yes`|
+|`Control Rig Gizmo Library`|`A`|`RGL`|`A_Player_RGL`|`Yes`|
+|`Pose Asset`|`A`|`Pose`|`A_Player_Pose`|`Yes`|
+|`Level Sequence`|`LS`||`LS_Shot01`|`Yes`|
+|`Template Sequence`|`TS`||`TS_Shot01`|`Yes`|
+|`Camera Anim Sequence`|`LS`||`LS_CameraShot01`|`Yes`|
+
 
 |Type|Prefix|Suffix|Example|
 |:----|:----|:----:|:----:|
-|`Level Persistent`|`LVL`||`LVL_Stadium`|
-|**Levels/Maps Streaming**||||
-|`Level Geometry`|`LVL`|`_Geo`|`LVL_Stadium_Geo`|
-|`Level Lighting`|`LVL`|`_Light`|`LVL_Stadium_Light`|
-|`Level Audio`|`LVL`|`_Audio`|`LVL_Stadium_Audio`|
-|`Level Gameplay`|`LVL`|`_Gameplay`|`LVL_Stadium_Gameplay`|
-|**Blueprints**||||
-|`Blueprint`|`BP_`||`BP_Car`|
-|`Blueprint Component`|`BPC_`||`BPC_CarEngine`|
-|`Blueprint Function Library`|`BPFL_`||`BFL_AssetLibrary`|
-|`Blueprint Macro Library`|`BPML_`||`BML_AssetLibrary`|
-|`Blueprint Interface`|`BPI_`||`BPI_PlayerActions`|
-|`Tutorial Blueprint`|`BPT_`||`BPT_TrajectoryComponentUsage`|
-|`Widget Blueprint`|`BPW_`||`BPW_MainMenu`|
 |`Editor Utility Blueprint`|`BP_`|`EUB`|`BP_SequenceGenerator_EUB`|
 |`Editor Utility Widget`|`BP_`|`EUW`|`BP_SequenceGenerator_EUW`|
 |**Materials**||||
