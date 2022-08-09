@@ -1,7 +1,6 @@
 ## `StaticMesh` actions
 - Configure (for vertex animation)
 - Disable Collision
-- Enable Collision (Project Default)
 
 ## `Texture` actions
 - Configure as UV (for vertex animation)
