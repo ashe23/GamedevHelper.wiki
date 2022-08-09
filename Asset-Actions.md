@@ -1,14 +1,14 @@
 ## Any asset actions
 - Fix asset name
 
-## StaticMesh actions
+## `StaticMesh` actions
 - Configure (for vertex animation)
 - Disable Collision
 - Enable Collision (Project Default)
 
-## Texture actions
+## `Texture` actions
 - Configure as UV (for vertex animation)
 - Configure as Normal (for vertex animation)
 
-## LevelSequence actions
+## `LevelSequence` actions
 - Render To Video
