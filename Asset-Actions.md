@@ -7,4 +7,4 @@
 - Configure as Normal (for vertex animation)
 
 ## `LevelSequence` actions
-- Render To Video
+- Render Video
