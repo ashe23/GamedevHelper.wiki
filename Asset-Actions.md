@@ -7,4 +7,9 @@
 - Configure as Normal (for vertex animation)
 
 ## `LevelSequence` actions
-- Render Video
+- Fast Render
+- Add to RenderingManager Queue
+
+## `MoviePipelineQueue` actions
+- Fast Render
+- Add to RenderingManager Queue
