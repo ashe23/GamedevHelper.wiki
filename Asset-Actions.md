@@ -1,3 +1,6 @@
+## `All Assets` actions
+- Fix Name
+
 ## `StaticMesh` actions
 - Configure (for vertex animation)
 - Disable Collision
