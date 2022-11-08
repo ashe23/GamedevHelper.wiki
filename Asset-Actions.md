@@ -1,5 +1,6 @@
 ## `All Assets` actions
 - Fix Name
+- Numerize (Adds number suffixes for selected assets)
 
 ## `StaticMesh` actions
 - Configure (for vertex animation)
